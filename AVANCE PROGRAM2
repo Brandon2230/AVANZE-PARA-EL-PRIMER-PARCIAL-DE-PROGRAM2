@@ -1,0 +1,311 @@
+byte SumaD(Cardinal x)
+ {
+ byte s;
+   if(x<10)
+   {
+	  s=x;
+   }
+   else
+   {
+		 byte z=x%10;
+		 x=x/10;
+         s=SumaD(x)+z;
+   }
+
+ return s;
+ }
+void __fastcall TForm2::Button1Click(TObject *Sender)
+{
+	 Edit3->Text=SumaD(StrToInt(Edit1->Text));
+}
+//---------------------------------------------------------------------------
+byte DigitoMenor(Cardinal x)
+{
+   byte dm;
+   if(x<10)
+   {
+	   dm=x;
+   }
+   else
+   {
+	   byte z=x%10;
+	   x=x/10;
+	   dm=DigitoMenor(x);
+	   if(z<dm)
+	   {
+		   dm=z;
+       }
+
+   }
+   return dm;
+}
+void __fastcall TForm2::Button2Click(TObject *Sender)
+{
+	 Edit3->Text=DigitoMenor(StrToInt(Edit1->Text));
+}
+//---------------------------------------------------------------------------
+
+byte Length(Cardinal x)
+{
+	byte n;
+	if(x<10)
+	{
+	  n=1;
+	}
+	else
+	{
+	   n=Length(x/10)+1;
+	}
+	return n;
+}
+
+void __fastcall TForm2::Button3Click(TObject *Sender)
+{
+   Edit3->Text=Length(StrToInt(Edit1->Text));
+}
+//---------------------------------------------------------------------------
+bool EstaOrdenado(Cardinal x)
+{
+	bool esta;
+	if(x<10)
+	esta=true;
+	else
+	{
+		esta=EstaOrdenado(x/10) && (x%100/10>=x%10);
+    }
+	return esta;
+}
+void __fastcall TForm2::Button4Click(TObject *Sender)
+{
+   if(EstaOrdenado(StrToInt(Edit1->Text)))
+   Edit3->Text="Esta ordenado";
+   else
+   Edit3->Text="No esta Ordenado";
+}
+//---------------------------------------------------------------------------
+float pot(float x,byte n) //n es el exponente y x es la base
+{
+  float p;
+	if(n==0)
+	 p=1;
+	else
+	{
+    p=x*pot(x,n-1);
+	}
+  return p;
+}
+void __fastcall TForm2::Button5Click(TObject *Sender)
+{
+  Edit3->Text=pot(StrToFloat(Edit1->Text),StrToInt(Edit2->Text));
+}
+//---------------------------------------------------------------------------
+Cardinal Fac(byte n)//el primer comentario es la salida y los otros la entrada
+{
+	Cardinal f;
+	if(n==0)
+	f=1;
+	else
+	f=n*Fac(n-1);
+	return f;
+}
+void __fastcall TForm2::Button6Click(TObject *Sender)
+{
+   Edit3->Text=Fac(StrToInt(Edit1->Text));
+}
+//---------------------------------------------------------------------------
+Cardinal Serie1(byte n)
+{
+	Cardinal t;
+	if(n==0)
+	 throw new Exception("Error:no hay 0avo termino");
+	else
+	{
+		if(n==1)
+		t=2;
+		else
+		{
+			t=Serie1(n-1);
+			if(n%2==0)
+			t=t+1;
+			else
+			t=t*2;
+
+        }
+    }
+	return t;
+}
+void __fastcall TForm2::Button7Click(TObject *Sender)
+{
+   Edit3->Text=Serie1(StrToInt(Edit1->Text));
+}
+//---------------------------------------------------------------------------
+bool OrdAsc(Cardinal x)
+{
+	bool esta;
+	if(x<10)
+	esta=true;
+	else
+	{
+		esta=OrdAsc(x/10) && (x%100/10<=x%10);
+	}
+    return esta;
+}
+void __fastcall TForm2::Button8Click(TObject *Sender)
+{
+   if(OrdAsc(StrToInt(Edit1->Text)))
+   Edit3->Text="Esta ordenado";
+   else
+   Edit3->Text="No esta Ordenado";
+}
+//---------------------------------------------------------------------------
+void ElimImpar(Cardinal &x)
+{
+	if(x<10)
+	{
+		 if(x%2==1)
+		 x=0;
+
+	}
+	else
+	{
+	  byte z=x%10;
+	  x=x/10;
+	  ElimImpar(x);
+	  if(z%2==0)
+	  {
+		  x=x*10+z;
+	  }
+	}
+
+}
+void __fastcall TForm2::Button10Click(TObject *Sender)
+{
+   Cardinal z;
+   z=StrToInt(Edit1->Text);
+   ElimImpar (z);
+   Edit2->Text=z;
+}
+//---------------------------------------------------------------------------
+
+byte DigiMay(Cardinal x)
+
+{   byte m;
+	if(x<=10)
+	 m=x;
+	 else
+	 {
+		 byte z=x%10;
+		 x=x/10;
+		 m=DigiMay(x);
+		 if(z>m)
+		 m=z;
+	 }
+	return m;
+}
+void __fastcall TForm2::Button11Click(TObject *Sender)
+{
+Edit3->Text=DigiMay(StrToInt(Edit1->Text));
+}
+//---------------------------------------------------------------------------
+float Promedio(Cardinal x)
+{
+	float p;
+	if(x < 10)
+	p=x;
+	else
+	{
+		float y=SumaD(x);
+		float z=Length(x);
+		p=y/z;
+    }
+	return p;
+}
+void __fastcall TForm2::Button12Click(TObject *Sender)
+{
+   Edit3->Text =Promedio(StrToInt(Edit1->Text));
+}
+//---------------------------------------------------------------------------
+String exa(Cardinal n)
+{
+	String s;
+	if(n==0)
+	{
+		s="";
+	}
+	else
+	{
+		s=exa(n/10);
+		if(n%10>0)
+		{
+			Cardinal p=(n%10)*((pow10(n%10)-1)/9);
+			s=s+p;
+        }
+	}
+	return s;
+}
+void __fastcall TForm2::Button15Click(TObject *Sender)
+{
+	Cardinal n = StrToInt(Edit1->Text);
+    Edit2->Text=exa(n);
+}
+//---------------------------------------------------------------------------
+byte CantDepar(Cardinal n)
+  {
+	  byte x;
+	  if(n==0)
+	   x=0;
+	   else
+	   {
+		   byte z=n%10;
+		   n=n/10;
+		   x=CantDepar(n);
+		   if(z%2==0)
+		   x++;
+	   }
+	  return x;
+  }
+void __fastcall TForm2::Button16Click(TObject *Sender)
+{
+   Edit3->Text=CantDepar(StrToInt(Edit1->Text));
+}
+//---------------------------------------------------------------------------
+bool EsPrimo(byte c)
+{
+   bool sw=false;
+   if(c==1||c==0)
+	  sw=false;
+   else
+   {
+	   if(c==2||c==3||c==5||c==7)
+	   sw=true;
+   }
+   return sw;
+}
+byte CantDeprim(Cardinal n)
+  {
+	  byte x;
+	  if(n==0)
+	   x=0;
+	   else
+	   {
+		   byte z=n%10;
+		   n=n/10;
+		   x=CantDeprim(n);
+		   if(EsPrimo(z))
+		   x++;
+	   }
+	  return x;
+  }
+void __fastcall TForm2::Button17Click(TObject *Sender)
+{
+  Edit3->Text=CantDeprim(StrToInt(Edit1->Text));
+}
+//---------------------------------------------------------------------------
+
+void __fastcall TForm2::Button18Click(TObject *Sender)
+{
+	if(EsPrimo(StrToInt(Edit1->Text)))
+   Edit3->Text="es primo";
+   else
+   Edit3->Text="no es primo";
+}
